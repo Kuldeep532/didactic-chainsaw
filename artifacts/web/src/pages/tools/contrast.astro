@@ -1,0 +1,43 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+<Layout title="Color Contrast Checker | Kuldeep Kumar Yadav" description="Check text and background colors against WCAG contrast guidance.">
+<section class="section"><div class="container contrast-shell">
+  <p class="eyebrow">Accessibility tools</p><h1>Color Contrast Checker</h1>
+  <p class="lead">Check whether text is likely to be readable against its background. Results use the WCAG contrast ratio formula and show common AA and AAA targets.</p>
+  <div class="card contrast-panel">
+    <div class="contrast-fields">
+      <div><label for="fg">Text color</label><div class="color-row"><input id="fg" type="color" value="#172334" aria-label="Choose text color"><input id="fghex" type="text" value="#172334" maxlength="7" aria-label="Text color hexadecimal value" spellcheck="false"></div></div>
+      <div><label for="bg">Background color</label><div class="color-row"><input id="bg" type="color" value="#ffffff" aria-label="Choose background color"><input id="bghex" type="text" value="#ffffff" maxlength="7" aria-label="Background color hexadecimal value" spellcheck="false"></div></div>
+    </div>
+    <div class="contrast-actions"><button class="button" id="swap" type="button">Swap colors</button><button class="button" id="reset" type="button">Reset colors</button></div>
+    <div class="preview" id="preview"><p class="preview-large">The quick brown fox jumps over the lazy dog.</p><p>Accessible text should remain readable at normal sizes. Check your chosen colors before using them on a website.</p></div>
+    <section class="results" aria-live="polite" aria-atomic="true"><p class="eyebrow">Contrast ratio</p><p class="ratio" id="ratio">—</p><p id="summary">Enter valid color values to see the result.</p>
+      <div class="standards">
+        <div class="standard" id="aaN"><strong>AA normal text</strong><span>4.5:1 required</span><span class="status">Not checked</span></div>
+        <div class="standard" id="aaL"><strong>AA large text</strong><span>3:1 required</span><span class="status">Not checked</span></div>
+        <div class="standard" id="aaaN"><strong>AAA normal text</strong><span>7:1 required</span><span class="status">Not checked</span></div>
+        <div class="standard" id="aaaL"><strong>AAA large text</strong><span>4.5:1 required</span><span class="status">Not checked</span></div>
+      </div>
+    </section>
+  </div>
+  <p class="note"><strong>Large text:</strong> WCAG treats it as at least 24 CSS pixels, or at least 18.66 CSS pixels when bold. Contrast checks alone do not guarantee accessibility; also check font size, spacing, focus, images and real-world readability.</p>
+  <p><a href="/tools">Back to Accessibility Tools</a></p>
+</div></section>
+</Layout>
+<script>
+const $=s=>document.querySelector(s), fields={fg:{picker:$("#fg"),hex:$("#fghex")},bg:{picker:$("#bg"),hex:$("#bghex")}};
+const parse=s=>{s=s.trim();if(!s.startsWith("#"))s="#"+s;return /^#[0-9a-fA-F]{6}$/.test(s)?s.toLowerCase():null;};
+const channel=v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));return .2126*channel(c[0])+.7152*channel(c[1])+.0722*channel(c[2]);};
+const contrast=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+const set=(id,pass)=>{const e=$(id);e.querySelector(".status").textContent=pass?"Pass":"Does not pass";e.dataset.pass=String(pass);};
+const resetStatuses=()=>["#aaN","#aaL","#aaaN","#aaaL"].forEach(id=>{const e=$(id);e.querySelector(".status").textContent="Not checked";delete e.dataset.pass;});
+function update(){const fg=parse(fields.fg.hex.value),bg=parse(fields.bg.hex.value),preview=$("#preview");if(!fg||!bg){$("#ratio").textContent="—";$("#summary").textContent="Enter both colors as six-digit hexadecimal values, for example #245b9a.";resetStatuses();preview.style.color="#172334";preview.style.backgroundColor="#fff";return;}fields.fg.picker.value=fg;fields.bg.picker.value=bg;preview.style.color=fg;preview.style.backgroundColor=bg;const r=contrast(fg,bg);$("#ratio").textContent=r.toFixed(2)+":1";set("#aaN",r>=4.5);set("#aaL",r>=3);set("#aaaN",r>=7);set("#aaaL",r>=4.5);$("#summary").textContent=r>=4.5?"Passes WCAG AA for normal and large text.":r>=3?"Passes WCAG AA for large text only.":"Does not meet WCAG AA contrast for normal or large text.";}
+Object.values(fields).forEach(f=>{f.picker.addEventListener("input",()=>{f.hex.value=f.picker.value;update();});f.hex.addEventListener("input",update);f.hex.addEventListener("blur",()=>{const v=parse(f.hex.value);if(v)f.hex.value=v;update();});});
+$("#swap").addEventListener("click",()=>{const v=fields.fg.hex.value;fields.fg.hex.value=fields.bg.hex.value;fields.bg.hex.value=v;update();});
+$("#reset").addEventListener("click",()=>{fields.fg.hex.value="#172334";fields.bg.hex.value="#ffffff";update();});update();
+</script>
+<style>
+.contrast-shell{max-width:900px}.contrast-panel{margin:26px 0}.contrast-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.contrast-fields label{display:block;margin-bottom:8px;font-weight:700}.color-row{display:flex;gap:10px;align-items:center}.color-row input[type=color]{width:58px;height:48px;padding:3px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}.color-row input[type=text]{width:100%;min-width:0;min-height:46px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text);font:inherit}.contrast-actions{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}.preview{padding:24px;border:1px solid var(--border);border-radius:12px}.preview p{margin:0 0 12px}.preview p:last-child{margin:0}.preview-large{font-size:1.6rem;font-weight:700}.results{margin-top:26px}.ratio{margin:0;font-size:2.5rem;font-weight:800;font-variant-numeric:tabular-nums}.standards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}.standard{display:grid;gap:4px;padding:14px;border:1px solid var(--border);border-radius:10px;background:var(--surface)}.standard .status{font-weight:750}.standard[data-pass="true"] .status{color:#16733b}.standard[data-pass="false"] .status{color:#a52a2a}@media(max-width:620px){.contrast-fields,.standards{grid-template-columns:1fr}.contrast-actions .button{width:100%}}
+</style>

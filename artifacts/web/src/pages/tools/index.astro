@@ -1,0 +1,21 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+<Layout title="Accessibility Tools | Kuldeep Kumar Yadav" description="Browser-based accessibility tools: an accessibility inspector and a WCAG color contrast checker.">
+  <section class="hero"><div class="container hero-panel">
+    <p class="eyebrow">Practical accessibility tools</p>
+    <h1>Accessibility tools</h1>
+    <p class="lead">Simple browser-based checks to help make websites easier to see, navigate and understand. These tools offer guidance, not a complete accessibility certification.</p>
+  </div></section>
+  <section class="section"><div class="container grid">
+    <article class="card"><p class="eyebrow">Website review</p><h2>Accessibility Inspector</h2>
+      <p class="muted">Inspect this page or pasted HTML for common issues with headings, labels, keyboard access, semantics and text contrast.</p>
+      <div class="actions"><a class="button primary" href="/tools/inspector">Open Accessibility Inspector</a></div>
+    </article>
+    <article class="card"><p class="eyebrow">Colour readability</p><h2>Color Contrast Checker</h2>
+      <p class="muted">Check text and background colors against WCAG contrast guidance, with a live preview and AA and AAA results.</p>
+      <div class="actions"><a class="button primary" href="/tools/contrast">Open Color Contrast Checker</a></div>
+    </article>
+  </div></section>
+  <section class="section"><div class="container"><p class="note">Privacy: checks run in your browser. Pasted HTML and selected colors are not uploaded. Before inspection, pasted HTML is cleaned to remove scripts and external resource references.</p></div></section>
+</Layout>

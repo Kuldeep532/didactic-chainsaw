@@ -2,58 +2,32 @@
 const path = Astro.url.pathname;
 ---
 <header class="site-header">
-  <div class="container site-header-inner">
-    <a class="brand" href="/" aria-label="Nexus Wave Technologies home">
-      <span class="brand-mark" aria-hidden="true"><span></span></span>
-      <span class="brand-text">Nexus Wave Technologies</span>
-    </a>
-    <p class="header-greeting" aria-label="Radhe Radhe">Radhe Radhe</p>
-    <nav class="desktop-nav" aria-label="Primary navigation">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="Kuldeep Kumar Yadav, home">Kuldeep Kumar Yadav</a>
+    <nav class="nav" aria-label="Main navigation">
       <a href="/" aria-current={path === "/" ? "page" : undefined}>Home</a>
-      <a href="/apps" aria-current={path.startsWith("/apps") ? "page" : undefined}>Apps</a>
-      <details class="nav-dropdown">
-        <summary>Women Safety</summary>
-        <div class="dropdown-panel">
-          <a href="/women-safety">Women Safety Home</a>
-          <a href="/women-safety/report">Private Complaint</a>
-          <a href="/women-safety/resources">Resource Center</a>
-          <a href="/women-safety/digital-safety">Digital Safety</a>
-          <a href="/women-safety/self-defence">Safety & Self-defence</a>
-          <a href="/private-support">Private Support</a>
-        </div>
-      </details>
-      <a href="/community" aria-current={path.startsWith("/community") ? "page" : undefined}>Community</a>
+      <a href="/about" aria-current={path === "/about" ? "page" : undefined}>About</a>
+      <a href="/apps" aria-current={path === "/apps" ? "page" : undefined}>Nivara</a>
       <a href="/tools" aria-current={path.startsWith("/tools") ? "page" : undefined}>Tools</a>
-      <a href="/about" aria-current={path.startsWith("/about") ? "page" : undefined}>About</a>
+      <a href="/contact" aria-current={path === "/contact" ? "page" : undefined}>Contact</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">Change theme</button>
     </nav>
-    <div class="header-actions">
-      <a class="button" href="/login">Log in</a>
-      <ThemeToggle />
-      <button class="mobile-menu-button button" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
-    </div>
   </div>
-  <nav id="mobile-nav" hidden class="container mobile-nav" aria-label="Mobile navigation">
-    <a href="/">Home</a><a href="/apps">Apps</a><a href="/women-safety">Women Safety</a><a href="/women-safety/report">Private Complaint</a><a href="/women-safety/resources">Resource Center</a><a href="/women-safety/digital-safety">Digital Safety</a><a href="/women-safety/self-defence">Safety & Self-defence</a><a href="/private-support">Private Support</a><a href="/community">Community</a><a href="/tools">Tools</a><a href="/about">About</a><a href="/contact">Contact</a>
-  </nav>
 </header>
 <script is:inline>
-  const mobileButton = document.querySelector(".mobile-menu-button");
-  const mobileNav = document.getElementById("mobile-nav");
-  mobileButton?.addEventListener("click", () => {
-    const expanded = mobileButton.getAttribute("aria-expanded") === "true";
-    mobileButton.setAttribute("aria-expanded", String(!expanded));
-    if (mobileNav) mobileNav.hidden = expanded;
-  });
-  document.querySelectorAll("details.nav-dropdown, details.account-menu").forEach((details) => {
-    details.addEventListener("toggle", () => {
-      if (!details.open) return;
-      document.querySelectorAll("details.nav-dropdown, details.account-menu").forEach((other) => {
-        if (other !== details) other.open = false;
-      });
-    });
-  });
+  (() => {
+    const button = document.querySelector(".theme-toggle");
+    if (!button || button.dataset.ready) return;
+    button.dataset.ready = "true";
+    const apply = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      try { localStorage.setItem("kuldeep-theme", theme); } catch {}
+      const dark = theme === "dark";
+      button.setAttribute("aria-pressed", String(dark));
+      button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      button.textContent = dark ? "Use light theme" : "Use dark theme";
+    };
+    apply(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+    button.addEventListener("click", () => apply(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+  })();
 </script>
-<style>
-  .header-greeting{margin:0;color:var(--color-primary);font-weight:800;font-size:var(--text-sm);white-space:nowrap}
-  @media(max-width:959px){.header-greeting{display:none}}
-</style>

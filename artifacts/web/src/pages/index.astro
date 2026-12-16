@@ -1,35 +1,58 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import FeatureVisual from "../components/FeatureVisual.astro";
 ---
-<Layout title="Nexus Wave Technologies" description="Nexus Wave Technologies — accessible digital products, Nexus Plus, Geeta Nexus, useful tools and clear payment information.">
-  <section class="hero nexus-hero"><div class="container hero-shell"><div class="nexus-hero-copy scroll-reveal"><p class="eyebrow">Nexus Wave Technologies</p><h1>Technology that feels <span class="gradient-text">simple, clear and useful.</span></h1><p class="lead">Explore Nexus Plus, Geeta Nexus and everyday digital tools. Product, pricing and legal information are easy to find before any payment.</p><div class="actions"><a class="button primary" href="/apps">Explore products</a><a class="button" href="/business">Absent Services</a></div><div class="hero-badges" aria-label="Highlights"><span>Accessible</span><span>Clear pricing</span><span>Privacy aware</span></div></div><div class="hero-visual-wrap scroll-reveal"><FeatureVisual type="gita" title="Nexus Plus" subtitle="AI · Audio · Media · Gita" /><div class="hero-orbit hero-orbit--one" aria-hidden="true"></div><div class="hero-orbit hero-orbit--two" aria-hidden="true"></div></div></div></section>
-
-  <section class="section"><div class="container"><div class="section-head scroll-reveal"><div><p class="eyebrow">Our products</p><h2>Know what each product does.</h2></div></div><div class="grid-3">
-    <article class="card tilt-card shine scroll-reveal"><FeatureVisual type="spark" title="Nexus Plus" subtitle="AI · Audio · Media" /><h3>Nexus Plus</h3><p class="muted">AI assistance, audio, media, documents, accessibility and everyday utility features in one Android-focused product.</p><a href="/apps#nexus-plus">View product details</a></article>
-    <article class="card tilt-card shine scroll-reveal"><FeatureVisual type="gita" title="Geeta Nexus" subtitle="Read · Listen · Learn" /><h3>Geeta Nexus</h3><p class="muted">Accessible spiritual learning centered on the Bhagavad Gita, including daily shlok reading and listening.</p><a href="/shlok">Open Geeta Nexus</a></article>
-    <article class="card tilt-card shine scroll-reveal"><FeatureVisual type="audio" title="Everyday Tools" subtitle="Simple · Useful · Accessible" /><h3>Digital tools</h3><p class="muted">Practical utilities designed to be straightforward, readable and usable across devices.</p><a href="/tools">Explore tools</a></article>
-  </div></div></section>
-
-  <section class="section surface-soft"><div class="container grid-3">
-    <article class="card scroll-reveal"><p class="eyebrow">Free access</p><h2>Start without paying.</h2><p class="muted">Basic product information, designated free tools and spiritual reading are available without requiring a premium purchase.</p><a class="button" href="/apps">See included features</a></article>
-    <article class="card scroll-reveal"><p class="eyebrow">Premium</p><h2>Advanced features are clearly labelled.</h2><p class="muted">Where premium plans or AI credits apply, the product, price, billing period and purchase terms should be shown before confirmation.</p><a class="button primary" href="/business">View plans and payment details</a></article>
-    <article class="card scroll-reveal"><p class="eyebrow">Trust & support</p><h2>Policies are easy to find.</h2><p class="muted">Privacy, Terms, Refunds, Disclaimer, Accessibility and contact information are available from every page.</p><a class="button" href="/legal/refund">View refund policy</a></article>
-  </div></section>
-
-  <section class="section"><div class="container"><div class="section-head scroll-reveal"><div><p class="eyebrow">Today's reading</p><h2>आज का श्लोक</h2></div><a class="button" href="/shlok">सभी श्लोक</a></div><article class="card shlok-card scroll-reveal"><div><div class="shlok-badge">भगवद्गीता</div><p id="daily-shlok-ref" class="gita-ref">श्लोक लोड हो रहा है…</p><h3 id="daily-shlok-text" class="gita-sanskrit" lang="sa">कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।</h3><p id="daily-shlok-meaning" class="gita-meaning" lang="hi">कर्म करने में ही तुम्हारा अधिकार है, उसके फल पर नहीं।</p></div><div class="actions"><button id="daily-shlok-listen" class="button primary" type="button">श्लोक सुनें</button><button id="daily-shlok-copy" class="button" type="button">कॉपी करें</button></div><p id="daily-shlok-status" class="note" aria-live="polite">हर दिन एक नया श्लोक चुना जाता है।</p></article></div></section>
-
-  <section class="section surface-soft"><div class="container"><div class="cta-panel scroll-reveal"><div><p class="eyebrow">Need help before buying?</p><h2>Review product and plan details first.</h2><p>See what each product offers, how paid access works, and how refunds are handled.</p></div><div class="actions"><a class="button primary" href="/business">Products & Plans</a><a class="button" href="/contact">Contact</a></div></div></div></section>
-
-  <script is:inline>
-    const fallback=[{chapter_number:2,verse_number:47,text:"कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।",translation:"कर्म करने में ही तुम्हारा अधिकार है, उसके फल पर नहीं।"},{chapter_number:2,verse_number:48,text:"योगस्थः कुरु कर्माणि सङ्गं त्यक्त्वा धनञ्जय।",translation:"हे धनंजय, आसक्ति छोड़कर समत्व-बुद्धि से कर्म करो।"},{chapter_number:4,verse_number:7,text:"यदा यदा हि धर्मस्य ग्लानिर्भवति भारत।",translation:"हे भारत, जब-जब धर्म की हानि और अधर्म की वृद्धि होती है।"},{chapter_number:18,verse_number:66,text:"सर्वधर्मान्परित्यज्य मामेकं शरणं व्रज।",translation:"सभी प्रकार के आश्रयों को छोड़कर केवल मेरी शरण में आओ।"}];
-    let currentVerse=fallback[0]; const ref=document.getElementById("daily-shlok-ref"),text=document.getElementById("daily-shlok-text"),meaning=document.getElementById("daily-shlok-meaning"),status=document.getElementById("daily-shlok-status");
-    const apply=verses=>{if(!verses.length)return;currentVerse=verses[Math.floor(Date.now()/86400000)%verses.length];ref.textContent=`भगवद्गीता ${currentVerse.chapter_number}.${currentVerse.verse_number}`;text.textContent=currentVerse.text;meaning.textContent=currentVerse.translation||"";};
-    document.getElementById("daily-shlok-listen")?.addEventListener("click",()=>window.NexusSpeak?.(`भगवद्गीता अध्याय ${currentVerse.chapter_number}, श्लोक ${currentVerse.verse_number}. ${currentVerse.text}. ${currentVerse.translation||""}`));
-    document.getElementById("daily-shlok-copy")?.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(`भगवद्गीता ${currentVerse.chapter_number}.${currentVerse.verse_number}\n${currentVerse.text}\n${currentVerse.translation||""}`);status.textContent="श्लोक कॉपी हो गया।";}catch{status.textContent="श्लोक कॉपी नहीं हो सका।"}});
-    (async()=>{try{const responses=await Promise.all(Array.from({length:18},(_,i)=>fetch(`https://raw.githubusercontent.com/gita/gita/master/data/json/chapter_${i+1}.json`)));if(responses.some(r=>!r.ok))throw 0;const payloads=await Promise.all(responses.map(r=>r.json()));const verses=payloads.flatMap((p,i)=>(Array.isArray(p)?p:(p.verses||p.data||[])).map(v=>({chapter_number:Number(v.chapter_number??i+1),verse_number:Number(v.verse_number??v.verse??v.id??0),text:v.text??v.slok??v.sanskrit??"",translation:v.translation??v.hindi_translation??v.meaning??""}))).filter(v=>v.text);apply(verses.length?verses:fallback);}catch{apply(fallback);status.textContent="आज के लिए एक छोटा सुरक्षित संग्रह दिखाया गया है।";}})();
-  </script>
-  <style>
-    .nexus-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 78% 35%,rgb(99 102 241 / 14%),transparent 28%),radial-gradient(circle at 20% 30%,rgb(37 99 235 / 10%),transparent 28%)}.nexus-hero-copy{position:relative;z-index:2}.gradient-text{background:linear-gradient(90deg,#2563eb,#7c3aed 55%,#d97706);-webkit-background-clip:text;background-clip:text;color:transparent}.hero-visual-wrap{position:relative;min-height:260px;display:grid;place-items:center}.hero-visual-wrap .feature-visual{width:min(100%,420px);min-height:270px;transform:perspective(1000px) rotateY(-5deg)}.hero-orbit{position:absolute;border:1px solid rgb(99 102 241 / 20%);border-radius:50%;pointer-events:none}.hero-orbit--one{width:330px;height:180px;transform:rotate(22deg)}.hero-orbit--two{width:250px;height:120px;transform:rotate(-34deg)}.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}.hero-badges span{padding:7px 10px;border:1px solid var(--color-border);border-radius:999px;background:color-mix(in srgb,var(--color-surface) 82%,transparent);font-size:12px;font-weight:700}.shlok-card{display:grid;gap:22px;background:linear-gradient(135deg,var(--color-surface-raised),color-mix(in srgb,#fef3c7 26%,var(--color-surface-raised)))}.shlok-badge{display:inline-flex;padding:6px 10px;border-radius:999px;background:#fff7d6;color:#8a5a00;font-size:12px;font-weight:800;margin-bottom:10px}.cta-panel{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:32px;border:1px solid color-mix(in srgb,#7c3aed 22%,var(--color-border));border-radius:24px;background:linear-gradient(120deg,color-mix(in srgb,#eff6ff 70%,var(--color-surface-raised)),color-mix(in srgb,#f5f3ff 72%,var(--color-surface-raised)));box-shadow:var(--shadow-2)}@media(max-width:639px){.hero-visual-wrap{min-height:230px}.hero-visual-wrap .feature-visual{min-height:220px;transform:none}.hero-badges{gap:6px}.cta-panel{display:grid;padding:24px}.shlok-card{padding:20px}}@media(prefers-reduced-motion:no-preference){.hero-orbit--one{animation:orbitFloat 8s ease-in-out infinite}.hero-orbit--two{animation:orbitFloat 6s ease-in-out infinite reverse}@keyframes orbitFloat{50%{transform:rotate(22deg) translateY(-6px)}}}
-  </style>
+<Layout title="Kuldeep Kumar Yadav | App Developer & Entrepreneur" description="Personal website of Kuldeep Kumar Yadav, an app developer and entrepreneur from Korba, Chhattisgarh, India. Explore the Nivara wellness app and get in touch.">
+  <section class="hero">
+    <div class="container hero-panel">
+      <p class="eyebrow">App Developer · Entrepreneur · Korba, India</p>
+      <h1>Building useful digital products with care and purpose.</h1>
+      <p class="lead">I am Kuldeep Kumar Yadav, an app developer and entrepreneur from Korba, Chhattisgarh. I focus on creating practical mobile experiences with thoughtful design, privacy and accessibility in mind.</p>
+      <div class="actions">
+        <a class="button primary" href="/apps">Explore Nivara</a>
+        <a class="button" href="/about">About me</a>
+        <a class="button" href="/contact">Get in touch</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Featured project</p><h2>Nivara</h2></div>
+      <article class="card">
+        <h3>A private women's wellness companion</h3>
+        <p class="muted">Nivara is an Android app designed to help adults keep personal menstrual and everyday wellness records on their own device. Its approach is offline-first, with encrypted local storage and user-controlled backups.</p>
+        <ul class="feature-list">
+          <li>Period, spotting and symptom records</li>
+          <li>Daily check-ins, personal notes and a private journal</li>
+          <li>Cycle calendar and clearly labelled approximate estimates</li>
+          <li>Optional local reminders and app lock</li>
+          <li>Password-protected encrypted backup and restore</li>
+        </ul>
+        <div class="actions"><a class="button primary" href="/apps">View Nivara details</a><a class="button" href="/legal/nivara-privacy">Read Nivara Privacy Policy</a></div>
+      </article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container grid">
+      <article class="card">
+        <p class="eyebrow">What I care about</p>
+        <h2>Useful, accessible experiences</h2>
+        <p class="muted">Clear navigation, meaningful labels, privacy-aware choices and straightforward information are important parts of the products I work on.</p>
+      </article>
+      <article class="card">
+        <p class="eyebrow">Where I am based</p>
+        <h2>Korba, Chhattisgarh</h2>
+        <p class="muted">I work from Korba, India, and build digital products for people who value simple, practical and considerate technology.</p>
+      </article>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-heading"><p class="eyebrow">Open tools</p><h2>Accessibility tools</h2></div>
+      <article class="card">
+        <h3>Make digital experiences easier to use</h3>
+        <p class="muted">Explore browser-based tools for checking common website accessibility issues and text color contrast.</p>
+        <div class="actions"><a class="button primary" href="/tools">Explore Accessibility Tools</a></div>
+      </article>
+    </div>
+  </section>
 </Layout>
