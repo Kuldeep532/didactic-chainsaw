@@ -1,0 +1,31 @@
+---
+import Layout from "../../layouts/Layout.astro";
+---
+<Layout title="Accessibility Inspector | Kuldeep Kumar Yadav" description="Check a web page or pasted HTML for common accessibility issues.">
+  <section class="section"><div class="container tool-shell" data-inspector-ui>
+    <p class="eyebrow">Accessibility tools</p><h1>Accessibility Inspector</h1>
+    <p class="lead">Review common accessibility issues in the current page or in HTML you paste below. Automated checks are a first step, not a substitute for keyboard, screen-reader and human testing.</p>
+    <div class="card tool-panel">
+      <h2>Choose what to inspect</h2>
+      <label for="ihtml">Paste HTML to inspect</label>
+      <textarea id="ihtml" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a small HTML page or component here..."></textarea>
+      <div class="tool-actions">
+        <button class="button primary" type="button" id="ipage">Inspect this page</button>
+        <button class="button" type="button" id="ipaste">Inspect pasted HTML</button>
+        <button class="button" type="button" id="isample">Load example</button>
+      </div>
+      <div class="tool-filters">
+        <div><label for="isev">Filter by severity</label><select id="isev"><option value="">All severities</option><option>Critical</option><option>Serious</option><option>Moderate</option></select></div>
+        <div><label for="icat">Filter by category</label><select id="icat"><option value="">All categories</option><option>Contrast and type</option><option>Keyboard</option><option>ARIA and semantics</option><option>Forms</option></select></div>
+      </div>
+      <div class="tool-actions"><button class="button" type="button" id="ijson">Export report as JSON</button><button class="button" type="button" id="iprint">Print report</button></div>
+    </div>
+    <section class="tool-results" aria-labelledby="isum-title"><h2 id="isum-title">Inspection results</h2><p id="isum" role="status" aria-live="polite" tabindex="-1">No inspection has been run yet.</p><ol class="issue-list" id="ires"></ol></section>
+    <p class="note">Pasted HTML is cleaned before inspection. Scripts, embedded frames, external resource references and event-handler attributes are removed. Do not paste passwords, private information or personal records.</p>
+    <p><a href="/tools">Back to Accessibility Tools</a></p>
+  </div></section>
+</Layout>
+<script>import "../../scripts/inspector.js";</script>
+<style>
+.tool-shell{max-width:900px}.tool-panel{margin:26px 0}.tool-panel label{display:block;margin:16px 0 7px;font-weight:700}.tool-panel textarea{width:100%;min-height:190px;padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font:.95rem/1.5 ui-monospace,monospace}.tool-panel select{width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--border);border-radius:9px;background:var(--surface);color:var(--text)}.tool-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}.tool-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.tool-results{margin:30px 0}.issue-list{padding-left:24px}.issue-list li{margin:12px 0;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface)}.issue-list code,.issue-list pre{overflow-wrap:anywhere;white-space:pre-wrap}.issue-list pre{padding:12px;background:var(--surface-soft);border-radius:8px}.issue-actions{display:flex;flex-wrap:wrap;gap:8px}.issue-actions button{min-height:40px}.severity-critical{border-left:5px solid #b42318!important}.severity-serious{border-left:5px solid #b54708!important}.severity-moderate{border-left:5px solid #245b9a!important}@media(max-width:620px){.tool-filters{grid-template-columns:1fr}.tool-actions .button{width:100%}}@media print{.tool-panel,.note,.tool-shell>p:last-child{display:none!important}.issue-list li{break-inside:avoid}}
+</style>
