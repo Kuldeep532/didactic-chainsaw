@@ -2,10 +2,10 @@
 import Layout from "../../layouts/Layout.astro";
 ---
 <Layout title="Accessibility Inspector | Kuldeep Kumar Yadav" description="Check a web page or pasted HTML for common accessibility issues.">
-  <section class="section"><div class="container tool-shell" data-inspector-ui>
+  <section class="section"><div class="container tool-shell>
     <p class="eyebrow">Accessibility tools</p><h1>Accessibility Inspector</h1>
     <p class="lead">Review common accessibility issues in the current page or in HTML you paste below. Automated checks are a first step, not a substitute for keyboard, screen-reader and human testing.</p>
-    <div class="card tool-panel">
+    <div class="card tool-panel" data-inspector-ui>
       <h2>Choose what to inspect</h2>
       <label for="ihtml">Paste HTML to inspect</label>
       <textarea id="ihtml" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Paste a small HTML page or component here..."></textarea>
@@ -20,7 +20,7 @@ import Layout from "../../layouts/Layout.astro";
       </div>
       <div class="tool-actions"><button class="button" type="button" id="ijson">Export report as JSON</button><button class="button" type="button" id="iprint">Print report</button></div>
     </div>
-    <section class="tool-results" aria-labelledby="isum-title"><h2 id="isum-title">Inspection results</h2><p id="isum" role="status" aria-live="polite" tabindex="-1">No inspection has been run yet.</p><ol class="issue-list" id="ires"></ol></section>
+    <section class="tool-results" data-inspector-ui aria-labelledby="isum-title"><h2 id="isum-title">Inspection results</h2><p id="isum" role="status" aria-live="polite" tabindex="-1">No inspection has been run yet.</p><ol class="issue-list" id="ires"></ol></section>
     <p class="note">Pasted HTML is cleaned before inspection. Scripts, embedded frames, external resource references and event-handler attributes are removed. Do not paste passwords, private information or personal records.</p>
     <p><a href="/tools">Back to Accessibility Tools</a></p>
   </div></section>
