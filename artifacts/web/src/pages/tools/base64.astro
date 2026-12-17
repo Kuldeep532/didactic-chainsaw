@@ -1,20 +1,198 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 ---
-<Layout title="Base64 Encoder & Decoder — Nexus Wave Technologies" description="Encode or decode text as Base64 locally in your browser.">
-  <section class="hero tool-hero"><div class="container"><p class="eyebrow">Tools</p><h1>Base64 Encoder & Decoder</h1><p class="lead">Convert text to and from Base64 directly in your browser.</p></div></section>
-  <section class="section"><div class="container"><a class="button ghost back-link" href="/tools">Back to Tools</a><article class="card">
-    <label for="base64-input">Text or Base64</label><textarea id="base64-input" class="tool-control" rows="10" placeholder="Enter text…"></textarea>
-    <div class="actions"><button id="encode" class="button primary" type="button">Encode</button><button id="decode" class="button" type="button">Decode</button><button id="copy" class="button" type="button">Copy result</button></div>
-    <p id="status" class="note" aria-live="polite"></p>
-  </article></div></section>
-  <style>.tool-hero{padding-bottom:32px}.back-link{margin-bottom:18px}.tool-control{width:100%;border:1px solid var(--color-border);border-radius:12px;padding:12px;background:var(--color-surface);color:var(--color-text);font:inherit;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}</style>
+<Layout title="Base64 Encoder & Decoder — Nexus Wave Technologies" description="Encode and decode text or files as Base64 locally in your browser. Files are never uploaded.">
+  <section class="hero tool-hero">
+    <div class="container">
+      <p class="eyebrow">Data tools</p>
+      <h1>Base64 Encoder &amp; Decoder</h1>
+      <p class="lead">Convert text and files to or from Base64 directly on your device. Nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container tool-page">
+      <a class="button ghost back-link" href="/tools">Back to Tools</a>
+
+      <article class="card tool-card">
+        <h2>Encode a file</h2>
+        <p class="note">Choose a file, such as your .p12 keystore. The file is processed only in this browser.</p>
+        <label for="file-to-encode">Choose file to encode</label>
+        <input id="file-to-encode" class="tool-control file-control" type="file" />
+        <div class="actions">
+          <button id="encode-file" class="button primary" type="button">Encode selected file</button>
+        </div>
+        <label for="file-base64-output">Base64 result</label>
+        <textarea id="file-base64-output" class="tool-control" rows="7" spellcheck="false" autocomplete="off" placeholder="The encoded file text will appear here." readonly></textarea>
+        <div class="actions">
+          <button id="copy-file-base64" class="button" type="button">Copy Base64 result</button>
+          <button id="download-base64" class="button" type="button">Download Base64 text file</button>
+        </div>
+        <p id="file-encode-status" class="status" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="card tool-card">
+        <h2>Decode a file</h2>
+        <p class="note">Paste Base64 text and choose the filename you want for the decoded file.</p>
+        <label for="file-base64-input">Base64 text</label>
+        <textarea id="file-base64-input" class="tool-control" rows="7" spellcheck="false" autocomplete="off" placeholder="Paste Base64 text here."></textarea>
+        <label for="decoded-filename">Name for the decoded file</label>
+        <input id="decoded-filename" class="tool-control" type="text" value="nivara-keystore.p12" autocomplete="off" />
+        <div class="actions">
+          <button id="decode-file" class="button primary" type="button">Decode and download file</button>
+        </div>
+        <p id="file-decode-status" class="status" role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="card tool-card">
+        <h2>Text encoder and decoder</h2>
+        <label for="text-input">Text or Base64 text</label>
+        <textarea id="text-input" class="tool-control" rows="6" placeholder="Enter text to encode, or Base64 text to decode."></textarea>
+        <div class="actions">
+          <button id="encode-text" class="button primary" type="button">Encode text</button>
+          <button id="decode-text" class="button" type="button">Decode text</button>
+          <button id="copy-text" class="button" type="button">Copy result</button>
+        </div>
+        <p id="text-status" class="status" role="status" aria-live="polite"></p>
+      </article>
+
+      <aside class="security-note" aria-labelledby="security-heading">
+        <h2 id="security-heading">Important security information</h2>
+        <p>This tool works locally in your browser. It does not send your file or text to our server.</p>
+        <p>Base64 is only a text format. It does not encrypt or password-protect your file. Keep your original keystore and its password private.</p>
+      </aside>
+    </div>
+  </section>
+
+  <style>
+    .tool-hero{padding-bottom:32px}
+    .tool-page{display:grid;gap:18px}
+    .back-link{justify-self:start}
+    .tool-card{display:grid;gap:12px}
+    .tool-card h2,.security-note h2{font-size:1.35rem}
+    .tool-control{width:100%;min-width:0;border:1px solid var(--color-border);border-radius:12px;padding:12px;background:var(--color-surface);color:var(--color-text);font:inherit;line-height:1.5}
+    .tool-control:focus-visible{outline:3px solid color-mix(in srgb,var(--color-primary) 40%,transparent);outline-offset:2px}
+    textarea.tool-control{resize:vertical;overflow-wrap:anywhere}
+    .file-control{min-height:48px}
+    .tool-card label{font-weight:650;margin-top:4px}
+    .tool-card .actions{margin-top:4px}
+    .status{min-height:1.5em;color:var(--color-success);font-size:.95rem}
+    .security-note{display:grid;gap:10px;padding:20px;border:1px solid var(--color-border);border-radius:var(--radius-lg);background:var(--color-surface-soft)}
+    .security-note p{line-height:1.65}
+    @media(max-width:639px){.tool-card .actions{display:grid;grid-template-columns:1fr}.tool-card .actions .button{width:100%}}
+  </style>
+
   <script>
-    const input=document.getElementById("base64-input"),status=document.getElementById("status");
-    const toBase64=value=>{const bytes=new TextEncoder().encode(value);let binary="";for(const byte of bytes)binary+=String.fromCharCode(byte);return btoa(binary)};
-    const fromBase64=value=>{const binary=atob(value.trim());const bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));return new TextDecoder().decode(bytes)};
-    document.getElementById("encode").addEventListener("click",()=>{try{input.value=toBase64(input.value);status.textContent="Your text is encoded."}catch{status.textContent="We couldn't encode that text."}});
-    document.getElementById("decode").addEventListener("click",()=>{try{input.value=fromBase64(input.value);status.textContent="Your Base64 text is decoded."}catch{status.textContent="That Base64 text isn't valid. Please check it and try again."}});
-    document.getElementById("copy").addEventListener("click",async()=>{if(!input.value){status.textContent="There is nothing to copy yet.";return}try{await navigator.clipboard.writeText(input.value);status.textContent="Result copied."}catch{status.textContent="Copy is not available. You can select the text and copy it manually."}});
+    const byId = (id) => document.getElementById(id);
+    const bytesToBase64 = (bytes) => {
+      let binary = "";
+      const chunkSize = 0x8000;
+      for (let offset = 0; offset < bytes.length; offset += chunkSize) {
+        const chunk = bytes.subarray(offset, Math.min(offset + chunkSize, bytes.length));
+        for (let index = 0; index < chunk.length; index += 1) binary += String.fromCharCode(chunk[index]);
+      }
+      return btoa(binary);
+    };
+    const base64ToBytes = (value) => {
+      const cleaned = value.replace(/\s+/g, "");
+      if (!cleaned) throw new Error("Please enter Base64 text first.");
+      if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned) || cleaned.length % 4 !== 0) {
+        throw new Error("This does not look like valid Base64 text. Check the text and try again.");
+      }
+      const binary = atob(cleaned);
+      const bytes = new Uint8Array(binary.length);
+      for (let index = 0; index < binary.length; index += 1) bytes[index] = binary.charCodeAt(index);
+      return bytes;
+    };
+    const downloadBlob = (blob, filename) => {
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    };
+    const safeFilename = (value) => {
+      const cleaned = value.trim().replace(/[\\/:*?"<>|]/g, "-");
+      return cleaned || "decoded-file.bin";
+    };
+
+    byId("encode-file").addEventListener("click", async () => {
+      const file = byId("file-to-encode").files?.[0];
+      const status = byId("file-encode-status");
+      if (!file) { status.textContent = "Please choose a file first."; return; }
+      status.textContent = "Encoding your file on this device…";
+      try {
+        const bytes = new Uint8Array(await file.arrayBuffer());
+        byId("file-base64-output").value = bytesToBase64(bytes);
+        status.textContent = "File encoded successfully. You can now copy the Base64 result.";
+      } catch {
+        status.textContent = "We couldn't encode this file. Please try choosing it again.";
+      }
+    });
+
+    byId("copy-file-base64").addEventListener("click", async () => {
+      const value = byId("file-base64-output").value;
+      const status = byId("file-encode-status");
+      if (!value) { status.textContent = "Encode a file before copying the result."; return; }
+      try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = "Base64 result copied.";
+      } catch {
+        status.textContent = "Copy is unavailable. Select the result text and copy it manually.";
+      }
+    });
+
+    byId("download-base64").addEventListener("click", () => {
+      const value = byId("file-base64-output").value;
+      const status = byId("file-encode-status");
+      if (!value) { status.textContent = "Encode a file before downloading the result."; return; }
+      downloadBlob(new Blob([value], { type: "text/plain;charset=utf-8" }), "keystore-base64.txt");
+      status.textContent = "Base64 text file downloaded.";
+    });
+
+    byId("decode-file").addEventListener("click", () => {
+      const status = byId("file-decode-status");
+      try {
+        const bytes = base64ToBytes(byId("file-base64-input").value);
+        const filename = safeFilename(byId("decoded-filename").value);
+        downloadBlob(new Blob([bytes], { type: "application/octet-stream" }), filename);
+        status.textContent = "File decoded and downloaded as " + filename + ".";
+      } catch (error) {
+        status.textContent = error instanceof Error ? error.message : "We couldn't decode this text.";
+      }
+    });
+
+    byId("encode-text").addEventListener("click", () => {
+      const input = byId("text-input");
+      try {
+        input.value = bytesToBase64(new TextEncoder().encode(input.value));
+        byId("text-status").textContent = "Text encoded successfully.";
+      } catch {
+        byId("text-status").textContent = "We couldn't encode that text.";
+      }
+    });
+    byId("decode-text").addEventListener("click", () => {
+      const input = byId("text-input");
+      try {
+        input.value = new TextDecoder("utf-8", { fatal: true }).decode(base64ToBytes(input.value));
+        byId("text-status").textContent = "Text decoded successfully.";
+      } catch {
+        byId("text-status").textContent = "This Base64 text is invalid or does not contain valid UTF-8 text.";
+      }
+    });
+    byId("copy-text").addEventListener("click", async () => {
+      const input = byId("text-input");
+      const status = byId("text-status");
+      if (!input.value) { status.textContent = "There is nothing to copy yet."; return; }
+      try {
+        await navigator.clipboard.writeText(input.value);
+        status.textContent = "Result copied.";
+      } catch {
+        status.textContent = "Copy is unavailable. Select the text and copy it manually.";
+      }
+    });
   </script>
 </Layout>
