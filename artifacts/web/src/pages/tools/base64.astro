@@ -57,9 +57,9 @@ import Layout from "../../layouts/Layout.astro";
       </article>
 
       <aside class="security-note" aria-labelledby="security-heading">
-        <h2 id="security-heading">Important security information</h2>
-        <p>This tool works locally in your browser. It does not send your file or text to our server.</p>
-        <p>Base64 is only a text format. It does not encrypt or password-protect your file. Keep your original keystore and its password private.</p>
+        <h2 id="security-heading">Keep your files safe</h2>
+        <p>Your file and text stay in this browser. They are not sent to our website.</p>
+        <p>Base64 does not protect or encrypt a file. Keep your original keystore and its password private. If you plan to save the result as a GitHub secret, remember that GitHub limits each secret to 48 KB.</p>
       </aside>
     </div>
   </section>
@@ -95,9 +95,9 @@ import Layout from "../../layouts/Layout.astro";
     };
     const base64ToBytes = (value) => {
       const cleaned = value.replace(/\s+/g, "");
-      if (!cleaned) throw new Error("Please enter Base64 text first.");
+      if (!cleaned) throw new Error("Paste the text you want to convert.");
       if (!/^[A-Za-z0-9+/]*={0,2}$/.test(cleaned) || cleaned.length % 4 !== 0) {
-        throw new Error("This does not look like valid Base64 text. Check the text and try again.");
+        throw new Error("This text doesn't look right. Check it and try again.");
       }
       const binary = atob(cleaned);
       const bytes = new Uint8Array(binary.length);
@@ -122,33 +122,33 @@ import Layout from "../../layouts/Layout.astro";
     byId("encode-file").addEventListener("click", async () => {
       const file = byId("file-to-encode").files?.[0];
       const status = byId("file-encode-status");
-      if (!file) { status.textContent = "Please choose a file first."; return; }
+      if (!file) { status.textContent = "Choose a file before continuing."; return; }
       status.textContent = "Encoding your file on this device…";
       try {
         const bytes = new Uint8Array(await file.arrayBuffer());
         byId("file-base64-output").value = bytesToBase64(bytes);
         status.textContent = "File encoded successfully. You can now copy the Base64 result.";
       } catch {
-        status.textContent = "We couldn't encode this file. Please try choosing it again.";
+        status.textContent = "We couldn't open this file. Please choose it again.";
       }
     });
 
     byId("copy-file-base64").addEventListener("click", async () => {
       const value = byId("file-base64-output").value;
       const status = byId("file-encode-status");
-      if (!value) { status.textContent = "Encode a file before copying the result."; return; }
+      if (!value) { status.textContent = "Encode a file first, then copy the result."; return; }
       try {
         await navigator.clipboard.writeText(value);
         status.textContent = "Base64 result copied.";
       } catch {
-        status.textContent = "Copy is unavailable. Select the result text and copy it manually.";
+        status.textContent = "Automatic copy isn't available here. Select the text and copy it instead.";
       }
     });
 
     byId("download-base64").addEventListener("click", () => {
       const value = byId("file-base64-output").value;
       const status = byId("file-encode-status");
-      if (!value) { status.textContent = "Encode a file before downloading the result."; return; }
+      if (!value) { status.textContent = "Encode a file first, then download the result."; return; }
       downloadBlob(new Blob([value], { type: "text/plain;charset=utf-8" }), "keystore-base64.txt");
       status.textContent = "Base64 text file downloaded.";
     });
@@ -161,7 +161,7 @@ import Layout from "../../layouts/Layout.astro";
         downloadBlob(new Blob([bytes], { type: "application/octet-stream" }), filename);
         status.textContent = "File decoded and downloaded as " + filename + ".";
       } catch (error) {
-        status.textContent = error instanceof Error ? error.message : "We couldn't decode this text.";
+        status.textContent = error instanceof Error ? error.message : "We couldn't read that text. Check it and try again.";
       }
     });
 
@@ -180,7 +180,7 @@ import Layout from "../../layouts/Layout.astro";
         input.value = new TextDecoder("utf-8", { fatal: true }).decode(base64ToBytes(input.value));
         byId("text-status").textContent = "Text decoded successfully.";
       } catch {
-        byId("text-status").textContent = "This Base64 text is invalid or does not contain valid UTF-8 text.";
+        byId("text-status").textContent = "This text can't be read. Check that you copied the complete text and try again.";
       }
     });
     byId("copy-text").addEventListener("click", async () => {
@@ -191,7 +191,7 @@ import Layout from "../../layouts/Layout.astro";
         await navigator.clipboard.writeText(input.value);
         status.textContent = "Result copied.";
       } catch {
-        status.textContent = "Copy is unavailable. Select the text and copy it manually.";
+        status.textContent = "Automatic copy isn't available here. Select the text and copy it instead.";
       }
     });
   </script>
