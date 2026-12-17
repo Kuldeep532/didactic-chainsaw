@@ -338,12 +338,34 @@ const linkScreen = path === "/" ? "home" : path.replace(/^\//, "").split("/")[0]
         background: var(--color-primary-soft);
       }
 
+      .header-greeting {
+        margin: 0 auto 0 0;
+        color: var(--color-primary);
+        font-size: var(--text-sm);
+        font-weight: 800;
+        white-space: nowrap;
+      }
+
       .header-actions {
         display: flex;
         align-items: center;
+        justify-content: flex-end;
         gap: var(--space-2);
-        margin-left: auto;
+        margin-left: 0;
       }
+
+      .theme-toggle {
+        display: inline-grid;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        place-items: center;
+        padding: 0;
+        font-size: 1.25rem;
+        line-height: 1;
+      }
+
+      .desktop-nav { margin-left: auto; }
 
       .icon-button,
       .mobile-menu-button {
@@ -801,6 +823,15 @@ const linkScreen = path === "/" ? "home" : path.replace(/^\//, "").split("/")[0]
           font-size: var(--text-sm);
         }
 
+        .header-greeting {
+          margin-inline: auto 0;
+          font-size: var(--text-xs);
+        }
+
+        .header-actions {
+          gap: 6px;
+        }
+
         .hero {
           padding: var(--space-12) 0 var(--space-8);
         }
@@ -859,6 +890,7 @@ const linkScreen = path === "/" ? "home" : path.replace(/^\//, "").split("/")[0]
     <header class="site-header" data-site-header>
       <div class="container site-header-inner">
         <a class="brand nexus-brand" href="/" aria-label="Nexus Wave Technologies home"><span class="brand-text">Nexus Wave Technologies</span></a>
+        <p class="header-greeting" lang="hi">राधे राधे</p>
         <nav class="desktop-nav" aria-label="Primary navigation">
           <a href="/" aria-current={path === "/" ? "page" : undefined}>Home</a>
           <a href="/apps" aria-current={path.startsWith("/apps") ? "page" : undefined}>Apps</a>
