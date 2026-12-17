@@ -2,10 +2,8 @@
 import { ClientRouter } from "astro:transitions";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import AutoLinks from "../components/AutoLinks.astro";
 import NexusLogo from "../components/NexusLogo.astro";
 const path = Astro.url.pathname;
-const linkScreen = path === "/" ? "home" : path.replace(/^\//, "").split("/")[0] || "home";
 ---
 <!doctype html>
 <html lang="en">
@@ -908,7 +906,6 @@ const linkScreen = path === "/" ? "home" : path.replace(/^\//, "").split("/")[0]
       </nav>
     </header>
     <main id="main-content"><slot /></main>
-    <AutoLinks screen={linkScreen} />
     <SiteFooter />
     <script>
       import { applyTranslations } from "../lib/i18n";
