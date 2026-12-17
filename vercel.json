@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "cd artifacts/web && npm install --no-package-lock && npm run build",
-  "outputDirectory": "artifacts/web/dist",
-  "installCommand": "npm install --prefix artifacts/web --no-package-lock",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "installCommand": "npm install --no-package-lock",
   "cleanUrls": true
 }
