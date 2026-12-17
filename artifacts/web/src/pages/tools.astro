@@ -1,76 +1,36 @@
 ---
 import Layout from "../layouts/Layout.astro";
 ---
-<Layout title="Tools — Nexus Wave Technologies" description="Simple browser tools for everyday tasks.">
-  <section class="hero tools-hero">
-    <div class="container">
-      <p class="eyebrow">Tools</p>
-      <h1>Useful tools, all in one place.</h1>
-      <p class="lead">Pick a category, then open the tool you need. No extra clutter.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="container">
-      <div class="tool-list">
-        <article class="card tool-group">
-          <h2>Text tools</h2>
-          <div class="tool-items">
-            <a class="tool-item" href="/tools/text-counter"><strong>Text Counter</strong><span>Count words, characters, lines and reading time.</span></a>
-            <a class="tool-item" href="/tools/text-formatter"><strong>Text Formatter</strong><span>Clean and transform text with useful formatting options.</span></a>
-          </div>
-        </article>
-
-        <article class="card tool-group">
-          <h2>Image tools</h2>
-          <div class="tool-items">
-            <a class="tool-item" href="/tools/image-compressor"><strong>Image Compressor</strong><span>Reduce image file size directly on your device.</span></a>
-          </div>
-        </article>
-
-        <article class="card tool-group">
-          <h2>Document tools</h2>
-          <div class="tool-items">
-            <a class="tool-item" href="/tools/document-converter"><strong>Document Converter</strong><span>Prepare supported text files locally in your browser.</span></a>
-          </div>
-        </article>
-
-        <article class="card tool-group">
-          <h2>Data tools</h2>
-          <div class="tool-items">
-            <a class="tool-item" href="/tools/json-formatter"><strong>JSON Formatter</strong><span>Format and check JSON without uploading it.</span></a>
-            <a class="tool-item" href="/tools/base64"><strong>Base64 Encoder & Decoder</strong><span>Convert text to and from Base64 on your device.</span></a>
-          </div>
-        </article>
-
-        <article class="card tool-group">
-          <h2>Web & QR tools</h2>
-          <div class="tool-items">
-            <a class="tool-item" href="/tools/qr-code-generator"><strong>QR Code Generator</strong><span>Create QR codes for text, Wi-Fi and UPI.</span></a>
-            <a class="tool-item" href="/tools/url-encoder"><strong>URL Encoder & Decoder</strong><span>Encode or decode URL text privately in your browser.</span></a>
-          </div>
-        </article>
-
-        <article class="card tool-group">
-          <h2>Security & utility tools</h2>
-          <div class="tool-items">
-            <a class="tool-item" href="/tools/password-generator"><strong>Password Generator</strong><span>Create a strong password on your device.</span></a>
-            <a class="tool-item" href="/tools/uuid-generator"><strong>UUID Generator</strong><span>Create random unique IDs in seconds.</span></a>
-            <a class="tool-item" href="/tools/time-converter"><strong>Time Converter</strong><span>Convert timestamps and dates quickly.</span></a>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
+<Layout title="Tools — Nexus Wave Technologies" description="Simple browser tools for everyday tasks, including file and text Base64 conversion.">
+  <section class="hero tools-hero"><div class="container"><p class="eyebrow">Online tools</p><h1>Useful tools, without extra clutter.</h1><p class="lead">Choose a tool below. Tools marked as local process your content in your browser instead of uploading it.</p></div></section>
+  <section class="section"><div class="container tool-list">
+    <article class="card tool-group"><h2>File & data tools</h2><div class="tool-items">
+      <a class="tool-item featured-tool" href="/tools/base64"><strong>Base64 File & Text Encoder / Decoder</strong><span>Convert files such as a .p12 keystore, or encode and decode text. Runs in your browser.</span><span class="tool-link-label">Open Base64 Tool</span></a>
+      <a class="tool-item" href="/tools/json-formatter"><strong>JSON Formatter</strong><span>Format and check JSON without uploading it.</span></a>
+      <a class="tool-item" href="/tools/uuid-generator"><strong>UUID Generator</strong><span>Create random unique IDs in seconds.</span></a>
+    </div></article>
+    <article class="card tool-group"><h2>Text tools</h2><div class="tool-items">
+      <a class="tool-item" href="/tools/text-counter"><strong>Text Counter</strong><span>Count words, characters, lines and reading time.</span></a>
+      <a class="tool-item" href="/tools/text-formatter"><strong>Text Formatter</strong><span>Clean and transform text with useful formatting options.</span></a>
+    </div></article>
+    <article class="card tool-group"><h2>Image & document tools</h2><div class="tool-items">
+      <a class="tool-item" href="/tools/image-compressor"><strong>Image Compressor</strong><span>Reduce image file size directly on your device.</span></a>
+      <a class="tool-item" href="/tools/document-converter"><strong>Document Converter</strong><span>Prepare supported text files locally in your browser.</span></a>
+    </div></article>
+    <article class="card tool-group"><h2>Web & QR tools</h2><div class="tool-items">
+      <a class="tool-item" href="/tools/qr-code-generator"><strong>QR Code Generator</strong><span>Create QR codes for text, Wi-Fi and UPI.</span></a>
+      <a class="tool-item" href="/tools/url-encoder"><strong>URL Encoder & Decoder</strong><span>Encode or decode URL text privately in your browser.</span></a>
+    </div></article>
+    <article class="card tool-group"><h2>Security & utility tools</h2><div class="tool-items">
+      <a class="tool-item" href="/tools/password-generator"><strong>Password Generator</strong><span>Create a strong password on your device.</span></a>
+      <a class="tool-item" href="/tools/time-converter"><strong>Time Converter</strong><span>Convert timestamps and dates quickly.</span></a>
+    </div></article>
+  </div></section>
   <style>
-    .tools-hero{padding-bottom:36px}
-    .tool-list{display:grid;gap:16px}
-    .tool-group{padding:22px}
-    .tool-group h2{margin:0 0 14px}
-    .tool-items{display:grid;gap:10px}
-    .tool-item{display:grid;gap:4px;padding:15px 16px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text);text-decoration:none}
+    .tools-hero{padding-bottom:36px}.tool-list{display:grid;gap:16px}.tool-group{padding:22px}.tool-group h2{margin:0 0 14px}.tool-items{display:grid;gap:10px}
+    .tool-item{display:grid;gap:4px;padding:16px;border:1px solid var(--color-border);border-radius:var(--radius-md);background:var(--color-surface);color:var(--color-text);text-decoration:none}
     .tool-item:hover{border-color:var(--color-border-strong);background:var(--color-surface-soft)}
-    .tool-item span{color:var(--color-text-muted);line-height:1.55}
+    .tool-item span{color:var(--color-text-muted);line-height:1.55}.tool-link-label{font-weight:750;color:var(--color-primary)!important;margin-top:5px}
+    .featured-tool{border-color:var(--color-primary);background:var(--color-surface-accent)}
   </style>
 </Layout>
