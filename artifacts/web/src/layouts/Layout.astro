@@ -818,6 +818,10 @@ const path = Astro.url.pathname;
         }
 
         .brand-text {
+          max-width: 96px;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
           font-size: var(--text-sm);
         }
 
@@ -827,7 +831,11 @@ const path = Astro.url.pathname;
         }
 
         .header-actions {
-          gap: 6px;
+          gap: 4px;
+        }
+
+        .header-actions .button:not(.primary):not(.theme-toggle) {
+          padding-inline: 8px;
         }
 
         .hero {
