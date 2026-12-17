@@ -1,5 +1,5 @@
 <button class="icon-button theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
-  <span aria-hidden="true">☼</span>
+  <span aria-hidden="true">☀</span>
   <span class="sr-only">Change theme</span>
 </button>
 <script>
@@ -16,7 +16,7 @@
       button.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
       button.setAttribute("title", dark ? "Switch to light mode" : "Switch to dark mode");
       const icon = button.querySelector("[aria-hidden='true']");
-      if (icon) icon.textContent = dark ? "☾" : "☼";
+      if (icon) icon.textContent = dark ? "☾" : "☀";
     };
     apply(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
     button.addEventListener("click", () => apply(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
